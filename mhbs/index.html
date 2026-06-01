@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>비밀 페이지가 있는 웹사이트</title>
+ <style>
+ body {
+ font-family: 'Arial', sans-serif;
+ background-color: #f4f7f6;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ margin: 0;
+ }
+ .box {
+ background-color: #ffffff;
+ padding: 40px;
+ border-radius: 8px;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+ width: 300px;
+ }
+ .hidden { display: none; }
+ h2 { text-align: center; margin-bottom: 24px; color: #333; }
+ .input-group { margin-bottom: 20px; }
+ .input-group label { display: block; margin-bottom: 8px; color: #666; font-size:14px; }
+ .input-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+ .btn { width: 100%; padding: 12px; background-color: #4CAF50; color: white; border:
+none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+ .register-btn { background-color: #008CBA; }
+ .logout-btn { background-color: #e74c3c; }
+ .btn:hover { opacity: 0.9; }
+  .switch-text { text-align: center; margin-top: 20px; font-size: 14px; color: #555; }
+ .switch-text a { color: #008CBA; text-decoration: none; }
+ .welcome-text { text-align: center; color: #666; margin-bottom: 30px; line-height:
+1.5; }
+ </style>
+</head>
+<body>
+ <!-- 1. 로그인 창 -->
+ <div class="box" id="loginBox">
+ <h2>로그인</h2>
+ <form id="loginForm">
+ <div class="input-group">
+ <label>아이디</label>
+ <input type="text" id="loginId" placeholder="아이디를 입력하세요" required>
+ </div>
+ <div class="input-group">
+ <label>비밀번호</label>
+ <input type="password" id="loginPw" placeholder="비밀번호를 입력하세요" required>
+ </div>
+ <button type="submit" class="btn">로그인</button>
+ </form>
+ <p class="switch-text">계정이 없으신가요? <a href="#" id="toRegister">회원가입하기</a></p>
+ </div>
+ <!-- 2. 회원가입 창 -->
+ <div class="box hidden" id="registerBox">
+ <h2>회원가입</h2>
+ <form id="registerForm">
+ <div class="input-group">
+ <label>새 아이디</label>
+ <input type="text" id="regId" placeholder="사용할 아이디를 입력하세요" required>
+ </div>
+ <div class="input-group">
+ <label>새 비밀번호</label>
+ <input type="password" id="regPw" placeholder="사용할 비밀번호를 입력하세요"
+required>
+ </div>
+ <button type="submit" class="btn register-btn">가입하기</button>
+ </form>
+ <p class="switch-text">이미 계정이 있으신가요? <a href="#" id="toLogin">로그인하기</a></p>
+ </div>
+ <!-- 3. 로그인 성공 후 빈 창 (비밀 페이지) -->
+ <div class="box hidden" id="welcomeBox">
+ <h2 id="welcomeMessage">환영합니다!</h2>
+ <p class="welcome-text">성공적으로 로그인하셨습니다. 친구에게 보여줄 비밀 메시지를 여기 적어보세요!</
+p>
+ <button id="logoutBtn" class="btn logout-btn">로그아웃</button>
+ </div>
+ <script>
+ const loginBox = document.getElementById('loginBox');
+ const registerBox = document.getElementById('registerBox');
+ const welcomeBox = document.getElementById('welcomeBox');
+ const toRegister = document.getElementById('toRegister');
+ const toLogin = document.getElementById('toLogin');
+ const logoutBtn = document.getElementById('logoutBtn');
+ const registerForm = document.getElementById('registerForm');
+ const loginForm = document.getElementById('loginForm');
+ const welcomeMessage = document.getElementById('welcomeMessage');
+ toRegister.addEventListener('click', function(e) {
+ e.preventDefault();
+ loginBox.classList.add('hidden');
+ registerBox.classList.remove('hidden');
+ });
+ toLogin.addEventListener('click', function(e) {
+ e.preventDefault();
+ registerBox.classList.add('hidden');
+ loginBox.classList.remove('hidden');
+ });
+ registerForm.addEventListener('submit', function(e) {
+ e.preventDefault();
+ const regId = document.getElementById('regId').value;
+ const regPw = document.getElementById('regPw').value;
+ localStorage.setItem(regId, regPw);
+ alert('회원가입이 완료되었습니다!');
+ registerBox.classList.add('hidden');
+ loginBox.classList.remove('hidden');
+ registerForm.reset();
+ });
+ loginForm.addEventListener('submit', function(e) {
+ e.preventDefault();
+ const loginId = document.getElementById('loginId').value;
+ const loginPw = document.getElementById('loginPw').value;
+ const savedPw = localStorage.getItem(loginId);
+ if (savedPw === null) {
+ alert('존재하지 않는 아이디입니다.');
+ } else if (savedPw === loginPw) {
+ alert('로그인 성공!');
+ loginBox.classList.add('hidden');
+ welcomeBox.classList.remove('hidden');
+ welcomeMessage.innerText = loginId + '님, 환영합니다!';
+ loginForm.reset();
+ } else {
+ alert('비밀번호가 틀렸습니다.');
+ }
+  });
+ logoutBtn.addEventListener('click', function() {
+ alert('로그아웃 되었습니다.');
+ welcomeBox.classList.add('hidden');
+ loginBox.classList.remove('hidden');
+ });
+ </script>
+</body>
+</html>
+
